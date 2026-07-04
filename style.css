@@ -1,0 +1,206 @@
+/* =====================================================================
+   style.css  -  Firewall Rule Checker
+   Responsive layout, navigation bar, footer, color-coded results
+   ===================================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #22303f;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---------- Navigation bar ---------- */
+.navbar {
+    background: #0d2b45;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.navbar .brand .logo { font-size: 28px; }
+.navbar nav a {
+    color: #cfe0f1;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 600;
+    transition: color .2s;
+}
+.navbar nav a:hover,
+.navbar nav a.active { color: #ffd166; }
+
+/* ---------- Main content ---------- */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 18px rgba(13,43,69,.08);
+    margin-bottom: 24px;
+}
+
+/* ---------- Hero / home ---------- */
+.hero {
+    text-align: center;
+    padding: 48px 24px;
+    background: linear-gradient(135deg, #0d2b45, #1a4f7a);
+    color: #fff;
+    border-radius: 12px;
+    margin-bottom: 28px;
+}
+.hero .shield { font-size: 64px; display: block; margin-bottom: 12px; }
+.hero h1 { font-size: 32px; margin-bottom: 12px; }
+.hero p { font-size: 17px; max-width: 620px; margin: 0 auto 26px; color: #dbe7f2; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    background: #2e86de;
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .1s;
+}
+.btn:hover { background: #1b6fc2; }
+.btn:active { transform: translateY(1px); }
+.btn-lg { font-size: 18px; padding: 15px 40px; }
+
+/* ---------- Form ---------- */
+h2.section-title {
+    color: #0d2b45;
+    margin-bottom: 6px;
+    font-size: 24px;
+}
+.subtitle { color: #6b7a89; margin-bottom: 24px; }
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0d2b45;
+}
+form input[type="number"] {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 16px;
+    border: 2px solid #d0d9e2;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+}
+form input[type="number"]:focus {
+    outline: none;
+    border-color: #2e86de;
+}
+
+/* ---------- Result table ---------- */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.result-table th, .result-table td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5ebf1;
+}
+.result-table th {
+    width: 40%;
+    background: #f0f4f8;
+    color: #0d2b45;
+    font-weight: 700;
+}
+
+/* ---------- Result banner (color coded) ---------- */
+.result-banner {
+    text-align: center;
+    padding: 22px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+.allow {
+    background: #e3f9e5;
+    color: #14803c;
+    border: 2px solid #37b24d;
+}
+.block {
+    background: #ffe8e8;
+    color: #c92a2a;
+    border: 2px solid #e03131;
+}
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 15px;
+}
+.badge.allow { background: #37b24d; color: #fff; border: none; }
+.badge.block { background: #e03131; color: #fff; border: none; }
+
+/* ---------- Rules reference table ---------- */
+.rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 15px;
+}
+.rules-table th, .rules-table td {
+    padding: 11px 14px;
+    border: 1px solid #e5ebf1;
+    text-align: left;
+}
+.rules-table thead th {
+    background: #0d2b45;
+    color: #fff;
+}
+.rules-table tbody tr:nth-child(even) { background: #f7f9fb; }
+
+/* ---------- Footer ---------- */
+.footer {
+    background: #0d2b45;
+    color: #cfe0f1;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+    margin-top: auto;
+}
+.footer strong { color: #fff; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .navbar { flex-direction: column; gap: 10px; text-align: center; }
+    .navbar nav a { margin: 0 10px; }
+    .hero h1 { font-size: 24px; }
+    .card { padding: 22px; }
+    .result-table th { width: 45%; }
+}
